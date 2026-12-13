@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Homework 10: Geometric Brownian Motion, Ornstein–Uhlenbeck, the multinomial-to-Poisson limit, Markov and Chebyshev inequalities.">
+<title>Homework 10 · Stochastic Processes and Probability Bounds</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<header class="top">
+<a class="identity" href="../index.html"><div class="mark">Σ</div><div><strong>STATISTICS</strong><small>STOCHASTIC LAB</small></div></a>
+<nav aria-label="Section navigation"><a href="#processes">Processes</a><a href="#poisson">Poisson limit</a><a href="#inequalities">Inequalities</a><a href="#proofs">Proofs</a><a href="#tests">Tests</a></nav>
+<span class="tag">HW 10</span>
+</header>
+<main>
+<section class="hero"><div class="eyebrow">STATISTICS FOR CYBERSECURITY · HOMEWORK 10</div>
+<h1>From random paths<br>to <span>probability bounds.</span></h1>
+<p>Explore Geometric Brownian Motion and Ornstein–Uhlenbeck dynamics, see how rare multinomial counts approach Poisson laws, and prove two fundamental concentration inequalities.</p>
+<div class="hero-tags"><span>VANILLA JAVASCRIPT</span><span>EXACT SDE TRANSITIONS</span><span>REPRODUCIBLE SIMULATIONS</span><span>MATHEMATICAL PROOFS</span><span>SELF-TESTS</span></div></section>
+
+<section id="processes" class="panel">
+<div class="section-head"><div><div class="eyebrow">01 / STOCHASTIC PROCESSES</div><h2>Geometric Brownian Motion vs Ornstein–Uhlenbeck</h2></div><span class="pill">LIVE SIMULATION</span></div>
+<p>Both models are driven by Brownian noise. <strong>GBM</strong> has multiplicative noise and remains positive when started positive; <strong>OU</strong> has additive noise and a drift pulling it toward a long-run mean. Both are simulated using <em>exact one-step transitions</em>, avoiding Euler discretization bias at observation times.</p>
+<div class="two"><div class="subpanel"><h3>Geometric Brownian Motion (GBM)</h3><div class="formula">dSₜ = μ Sₜ dt + σ Sₜ dWₜ<br>Sₜ₊Δ = Sₜ exp[(μ − σ²/2)Δ + σ√Δ Z]</div><p>The distribution at any fixed t is lognormal. E[Sₜ] = S₀e<sup>μt</sup>, and Var(Sₜ) = S₀²e<sup>2μt</sup>(e<sup>σ²t</sup> − 1). The drift is proportional to the current level: no mean-reverting force.</p></div>
+<div class="subpanel"><h3>Ornstein–Uhlenbeck (OU)</h3><div class="formula">dXₜ = θ(m − Xₜ)dt + ηdWₜ<br>Xₜ₊Δ = m + (Xₜ − m)e<sup>−θΔ</sup> + η√[(1 − e<sup>−2θΔ</sup>)/(2θ)]Z</div><p>For θ &gt; 0, E[Xₜ] = m + (X₀ − m)e<sup>−θt</sup>. Its variance is η²(1 − e<sup>−2θt</sup>)/(2θ), approaching η²/(2θ) as t increases.</p></div></div>
+<div class="two layout"><div class="subpanel"><h3>Simulation controls</h3>
+<div class="fields">
+<div class="field"><label for="initial">Initial value S₀ = X₀</label><input id="initial" type="number" min="1" max="1000" value="100" step="5"></div>
+<div class="field"><label for="horizon">Time horizon T</label><input id="horizon" type="number" min="0.2" max="12" value="4" step="0.2"></div>
+<div class="field"><label for="mu">GBM drift μ</label><input id="mu" type="number" min="-1" max="1" value="0.08" step="0.01"></div>
+<div class="field"><label for="sigma">GBM volatility σ</label><input id="sigma" type="number" min="0" max="1.5" value="0.22" step="0.02"></div>
+<div class="field"><label for="theta">OU reversion speed θ</label><input id="theta" type="number" min="0.01" max="5" value="1.2" step="0.1"></div>
+<div class="field"><label for="target">OU long-run mean m</label><input id="target" type="number" min="-1000" max="1000" value="70" step="5"></div>
+<div class="field"><label for="eta">OU noise η</label><input id="eta" type="number" min="0" max="150" value="18" step="2"></div>
+<div class="field"><label for="seed">Random seed</label><input id="seed" type="number" min="0" max="4294967295" value="2026" step="1"></div>
+</div>
+<div class="buttons"><button id="run-processes" class="primary">Simulate trajectories</button><button id="reset-processes">Restore defaults</button></div><p class="tiny muted">12 trajectories per model; 180 time intervals; both models reuse each standard-normal innovation within corresponding paths. The two processes therefore share sampled Brownian shocks for comparison, but have different dynamics.</p><p id="process-status" class="status" role="status"></p>
+</div>
+<div class="subpanel"><h3>Sample paths</h3><div class="legend"><span><i class="line cyan"></i> GBM paths</span><span><i class="line lilac"></i> OU paths</span><span>Dashed: theoretical means</span></div><svg id="process-chart" viewBox="0 0 760 395" role="img" aria-label="Simulated GBM and OU trajectories"></svg></div></div>
+<div class="metrics" id="process-metrics"><div class="metric"><small>GBM theoretical mean (T)</small><strong id="gbm-mean">—</strong></div><div class="metric"><small>GBM theoretical SD (T)</small><strong id="gbm-sd">—</strong></div><div class="metric"><small>OU theoretical mean (T)</small><strong id="ou-mean">—</strong></div><div class="metric"><small>OU theoretical SD (T)</small><strong id="ou-sd">—</strong></div></div>
+<div class="note"><strong>Interpretation:</strong> Positive θ produces OU mean reversion; GBM is not mean-reverting. GBM's positive levels and multiplicative shocks contrast with the Gaussian, possibly negative, OU state. These trajectories are illustrative samples, not a proof of long-run properties.</div>
+</section>
+
+<section id="poisson" class="panel">
+<div class="section-head"><div><div class="eyebrow">02 / RARE-EVENT LIMIT</div><h2>From multinomial counts to Poisson</h2></div><span class="pill">ANALYTIC + MONTE CARLO</span></div>
+<p>A <em>multinomial</em> vector with n trials and <strong>rare categories</strong> has probabilities p₁ = λ₁/n, p₂ = λ₂/n, and p₀ = 1 − (λ₁+λ₂)/n. Keeping both λ values fixed while n grows, the two rare-category counts converge <strong>jointly</strong> to independent Poisson variables. A single marginal is Binomial(n, λ₁/n), which converges to Poisson(λ₁). The growing residual count does <em>not</em> converge to a finite Poisson variable.</p>
+<div class="formula">(K₁, K₂, K₀) ~ Multinomial(n; λ₁/n, λ₂/n, 1 − (λ₁+λ₂)/n)<br>P(K₁=k) = C(n,k)(λ₁/n)ᵏ(1−λ₁/n)ⁿ⁻ᵏ → e<sup>−λ₁</sup> λ₁ᵏ/k!<br>P(K₁=a,K₂=b) → [e<sup>−λ₁</sup> λ₁ᵃ/a!][e<sup>−λ₂</sup> λ₂ᵇ/b!]</div>
+<div class="two layout"><div class="subpanel"><h3>Rare-event controls</h3><div class="fields">
+<div class="field"><label for="trials">Number of trials n</label><select id="trials"><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100" selected>100</option><option value="500">500</option><option value="2000">2,000</option><option value="10000">10,000</option></select></div>
+<div class="field"><label for="lambda1">Expected rare count λ₁</label><input id="lambda1" type="number" min="0.1" max="8" value="2.5" step="0.1"></div>
+<div class="field"><label for="lambda2">Second count λ₂</label><input id="lambda2" type="number" min="0.1" max="8" value="1.5" step="0.1"></div>
+<div class="field"><label for="repetitions">Monte Carlo replicates</label><select id="repetitions"><option value="100">100</option><option value="300" selected>300</option><option value="800">800</option></select></div>
+</div><div class="buttons"><button id="run-poisson" class="primary">Run multinomial experiment</button></div><p class="tiny muted">Each replicate draws n independent categorical outcomes (category 1, category 2, or other). The plot overlays the exact binomial marginal, Poisson target, and simulated empirical frequencies for the first rare category.</p><p id="poisson-status" class="status" role="status"></p></div>
+<div class="subpanel"><h3>PMF comparison — first rare category</h3><div class="legend"><span><i class="line cyan"></i> Binomial exact</span><span><i class="line lilac"></i> Poisson limit</span><span>○ Monte Carlo</span></div><svg id="poisson-chart" viewBox="0 0 760 385" role="img" aria-label="Exact binomial probabilities compared with Poisson and simulation"></svg></div></div>
+<div class="metrics"><div class="metric"><small>Exact mean of K₁</small><strong id="p-mean">—</strong></div><div class="metric"><small>Exact variance of K₁</small><strong id="p-variance">—</strong></div><div class="metric"><small>Cov(K₁,K₂)</small><strong id="p-cov">—</strong></div><div class="metric"><small>Max PMF discrepancy (plotted)</small><strong id="p-error">—</strong></div></div>
+<div class="two"><div class="subpanel"><h3>Two-category dependence vanishes</h3><p>In the finite multinomial model, Cov(K₁,K₂) = −n p₁p₂ = −λ₁λ₂/n. This approaches zero. More strongly, the <em>joint probability mass function</em> factorizes in the limit, proving asymptotic independence—not merely uncorrelation.</p><p id="joint-result" class="results"></p></div><div class="subpanel"><h3>Limit is conditional on rare probabilities</h3><p>Holding a fixed success probability p &gt; 0 while n grows does <strong>not</strong> give a Poisson limit with fixed λ: the expected count np diverges. We must choose p = λ/n. This condition is the substantive mathematical content of the assignment.</p><p class="muted tiny">Interpret the finite-sample convergence with plots; use the proof below for the actual limiting result.</p></div></div>
+</section>
+
+<section id="inequalities" class="panel"><div class="section-head"><div><div class="eyebrow">03 / CONCENTRATION INEQUALITIES</div><h2>Markov and Chebyshev</h2></div><span class="pill">INTERACTIVE BOUNDS</span></div>
+<div class="two"><div class="subpanel"><h3>Markov's inequality</h3><div class="formula">Y ≥ 0, a &gt; 0  ⇒  P(Y ≥ a) ≤ E[Y] / a</div><p>A nonnegative random variable cannot often exceed a threshold that is large relative to its expectation.</p><label for="markov-a">Threshold a for Y ~ Exponential(rate 1)</label><input id="markov-a" type="range" min="1" max="6" value="2" step="0.25"><p id="markov-label" class="status"></p><svg id="markov-chart" viewBox="0 0 600 250" role="img" aria-label="Exponential tail probability and Markov bound"></svg></div>
+<div class="subpanel"><h3>Chebyshev's inequality</h3><div class="formula">Var(X) &lt; ∞, c &gt; 0  ⇒  P(|X − μ| ≥ cσ) ≤ 1 / c²</div><p>Apply Markov's inequality to the nonnegative squared deviation (X − μ)². Here we compare the bound against the exact two-sided standard-normal tail.</p><label for="cheb-c">Number of standard deviations c</label><input id="cheb-c" type="range" min="1" max="5" value="2" step="0.25"><p id="cheb-label" class="status"></p><svg id="cheb-chart" viewBox="0 0 600 250" role="img" aria-label="Normal tail probability and Chebyshev bound"></svg></div></div>
+<div class="note">Both inequalities are distribution-free under their assumptions, but frequently loose. Chebyshev requires finite variance, while Markov requires a nonnegative integrable variable. Bounds above 1 should be clipped at 1 for visualization; the inequality itself remains correct.</div>
+</section>
+
+<section id="proofs" class="panel"><div class="section-head"><div><div class="eyebrow">04 / MATHEMATICAL PROOFS</div><h2>Why these formulas hold</h2></div><span class="pill">DERIVATIONS</span></div>
+<div class="subpanel"><h3>GBM and OU: exact distributions</h3><p><strong>GBM:</strong> Itô's formula for log Sₜ gives d log Sₜ = (μ−σ²/2)dt + σdWₜ. Integrating shows log(Sₜ/S₀) is normal with mean (μ−σ²/2)t and variance σ²t, hence the exact lognormal transition and stated moments.</p><p><strong>OU:</strong> Multiply dXₜ = θ(m−Xₜ)dt + ηdWₜ by the integrating factor e<sup>θt</sup>. This yields Xₜ = m + (X₀−m)e<sup>−θt</sup> + η∫₀ᵗ e<sup>−θ(t−s)</sup>dWₛ. Itô isometry gives variance η²∫₀ᵗ e<sup>−2θ(t−s)</sup>ds = η²(1−e<sup>−2θt</sup>)/(2θ).</p></div>
+<div class="subpanel" style="margin-top:18px"><h3>Multinomial-to-Poisson theorem</h3><p>Let n independent trials have two rare outcomes with probabilities λ₁/n and λ₂/n, and a residual outcome with the remaining probability. For fixed nonnegative integers a,b and n ≥ a+b,</p><div class="formula">P(K₁=a,K₂=b) = n!/[a!b!(n−a−b)!] · (λ₁/n)ᵃ(λ₂/n)ᵇ · [1−(λ₁+λ₂)/n]ⁿ⁻ᵃ⁻ᵇ.</div><p>Rewrite the factorial ratio as [n(n−1)···(n−a−b+1)]/n<sup>a+b</sup> × λ₁ᵃλ₂ᵇ/(a!b!). The first factor tends to 1, while [1−(λ₁+λ₂)/n]<sup>n−a−b</sup> tends to e<sup>−(λ₁+λ₂)</sup>. Therefore,</p><div class="formula">lim P(K₁=a,K₂=b) = (e<sup>−λ₁</sup>λ₁ᵃ/a!) · (e<sup>−λ₂</sup>λ₂ᵇ/b!).</div><p>The limiting mass function is the product of two Poisson mass functions, giving two independent Poisson counts. Taking only K₁ gives the usual binomial-to-Poisson limit. More generally, any fixed number of rare multinomial categories converges jointly to independent Poissons when pᵢ = λᵢ/n and the remaining probability is valid.</p></div>
+<div class="subpanel" style="margin-top:18px"><h3>Proof of Markov's inequality</h3><p>For Y≥0 and a&gt;0, pointwise Y ≥ a·1<sub>{Y≥a}</sub>. Taking expectations gives E[Y] ≥ a·E[1<sub>{Y≥a}</sub>] = aP(Y≥a). Divide by a to obtain P(Y≥a) ≤ E[Y]/a. The same proof works with sums (discrete) or integrals (continuous), since it only uses monotonicity of expectation.</p></div>
+<div class="subpanel" style="margin-top:18px"><h3>Proof of Chebyshev's inequality</h3><p>For X with finite mean μ and finite variance σ², define Y=(X−μ)²≥0. Markov's inequality with threshold ε² gives P((X−μ)² ≥ ε²) ≤ E[(X−μ)²]/ε² = σ²/ε². For σ&gt;0, putting ε=cσ yields P(|X−μ|≥cσ)≤1/c². If σ=0 then X=μ almost surely and the nonstandardized bound is immediate.</p></div>
+</section>
+
+<section id="tests" class="panel"><div class="section-head"><div><div class="eyebrow">05 / REFERENCE TESTS</div><h2>Algorithm self-tests</h2></div><button id="run-tests" class="primary">Run all tests</button></div>
+<p>Deterministic checks validate exact SDE updates, theoretical moments, rare-event probabilities, limiting relationships, and the inequality examples. Monte Carlo agreement is visual evidence; tests of closed-form identities use analytic values or independently calculated references.</p>
+<div id="test-summary" class="test-summary">Press “Run all tests” to check the implementation.</div><div id="test-details" class="tests"></div>
+</section>
+<footer><span>HOMEWORK 10 · STATISTICS FOR CYBERSECURITY</span><a href="../index.html">Back to all homeworks ↗</a></footer>
+</main></body></html>
