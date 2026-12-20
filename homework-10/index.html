@@ -4,8 +4,208 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Homework 10: Geometric Brownian Motion, Ornstein–Uhlenbeck, the multinomial-to-Poisson limit, Markov and Chebyshev inequalities.">
 <title>Homework 10 · Stochastic Processes and Probability Bounds</title>
-<link rel="stylesheet" href="styles.css">
-<script defer src="script.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151e32;--panel2:#1c2941;--border:#303e59;--txt:#f2f5ff;--muted:#adbdd6;--cyan:#8cddd9;--purple:#a99cf7;--success:#93e0b0;--bad:#ff9aa4}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1a2448 0,transparent 40%),var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.6}.top{position:sticky;top:0;z-index:10;background:#0e1425ee;backdrop-filter:blur(18px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:12px max(22px,calc((100vw - 1260px)/2));gap:20px}.identity{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.identity strong{display:block;letter-spacing:.12em;font-size:15px}.identity small{display:block;font-size:9px;letter-spacing:.22em;color:var(--muted)}.mark{background:var(--cyan);color:#101a2b;padding:4px 14px;border-radius:12px;font-size:32px}.top nav{display:flex;gap:25px}.top nav a,footer a{color:var(--muted);text-decoration:none}.top nav a:hover,footer a:hover{color:var(--cyan)}.tag,.pill{border:1px solid #3e556c;color:var(--cyan);border-radius:9px;padding:9px 13px;font:12px ui-monospace,SFMono-Regular,monospace;white-space:nowrap}main{max-width:1260px;margin:auto;padding:0 22px}.hero{padding:82px 20px 72px}.eyebrow{font:12px ui-monospace,monospace;letter-spacing:.12em;color:var(--cyan);margin-bottom:14px}.hero h1{font-size:clamp(48px,7vw,88px);line-height:1.06;letter-spacing:-.055em;margin:0 0 24px}.hero h1 span{color:var(--cyan)}.hero>p{max-width:710px;font-size:20px;color:var(--muted)}.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}.hero-tags span{border:1px solid var(--border);background:var(--panel);border-radius:7px;padding:8px 12px;font:11px ui-monospace,monospace;color:var(--muted)}.panel{padding:30px;margin-bottom:26px;background:var(--panel);border:1px solid var(--border);border-radius:20px;scroll-margin-top:92px}.section-head{display:flex;align-items:start;justify-content:space-between;gap:12px;margin-bottom:28px}.section-head h2{font-size:29px;line-height:1.2;margin:0}.panel p{color:#c4d0e3}h3{font-size:18px;margin:0 0 15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:22px 0}.subpanel{border:1px solid var(--border);background:#111a2d;border-radius:17px;padding:25px;min-width:0}.formula{background:#101a2c;border-left:3px solid var(--cyan);border-radius:8px;padding:20px;margin:20px 0;color:#c1f1ee;font:17px/2 ui-monospace,Consolas,monospace;overflow-x:auto}.note{background:#252337;border-left:3px solid var(--purple);padding:18px 20px;border-radius:8px;color:#d7d6f4;margin:22px 0}.mono{font-family:ui-monospace,Consolas,monospace}.layout{grid-template-columns:minmax(270px,.68fr) minmax(0,1.32fr)}label{display:block;font-weight:650;margin-bottom:10px}textarea{width:100%;border:1px solid #445574;background:#0e1729;border-radius:12px;color:var(--txt);font:15px/1.7 ui-monospace,Consolas,monospace;padding:17px;resize:vertical}textarea:focus{outline:2px solid var(--cyan)}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}button{border:1px solid #415371;background:#2a3a57;color:var(--txt);border-radius:10px;padding:12px 15px;cursor:pointer;font-weight:650}button:hover{filter:brightness(1.13)}button.primary{background:linear-gradient(120deg,#83d9d0,#9998ef);color:#101727;border:0}.check{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:14px;font-weight:400;margin:13px 0}.check input{accent-color:#80d7d3}.muted{color:var(--muted)!important}.tiny{font-size:12px}.status{min-height:23px;font-size:13px;color:var(--cyan)!important}.status.error{color:var(--bad)!important}.chart-head{display:flex;align-items:start;justify-content:space-between;gap:12px}.viz{padding:20px}svg{display:block;width:100%;height:auto;overflow:visible}.legend{display:flex;flex-wrap:wrap;gap:17px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:100%;background:#f4f6fe}.line{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-bottom:3px}.cyan{background:var(--cyan)}.lilac{background:var(--purple)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.metric{padding:22px;border:1px solid var(--border);background:#101a2d;border-radius:16px}.metric small{font:11px ui-monospace,monospace;color:var(--muted)}.metric strong{display:block;font-size:30px;margin-top:13px;word-wrap:break-word}.results{font:14px/2 ui-monospace,Consolas,monospace;color:#c3e6ed;white-space:pre-wrap;overflow-wrap:anywhere}.table-scroll{overflow:auto;max-height:450px}table{width:100%;border-collapse:collapse;font:13px/1.5 ui-monospace,Consolas,monospace}th{color:var(--muted);font-weight:600;text-align:left;background:#202c44}th,td{padding:14px 13px;border-bottom:1px solid var(--border);white-space:nowrap}tr:hover td{background:#1b2942}.test-summary{padding:18px;border:1px solid var(--border);border-radius:10px;margin-bottom:15px}.test-summary.good{border-left:4px solid var(--success);color:var(--success)}.test-summary.bad{border-left:4px solid var(--bad);color:var(--bad)}.tests{font:13px/2 ui-monospace,Consolas,monospace}.tests .pass{color:var(--success)}.tests .fail{color:var(--bad)}footer{padding:32px 0 45px;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font:11px ui-monospace,monospace}@media(max-width:850px){.top nav{display:none}.two,.layout{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.panel{padding:20px}.hero{padding:55px 5px}.formula{font-size:14px}}@media(max-width:480px){.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:22px}.tag{display:none}}
+input[type=number],select{width:100%;padding:12px;background:#0e1729;border:1px solid #445574;color:#f2f5ff;border-radius:10px;font:15px ui-monospace,monospace}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field label{font-size:13px;color:var(--muted)}.mini-plot{background:#0e1729;border:1px solid var(--border);border-radius:14px;padding:12px}.mini-plot h3{margin:0 0 8px}.kpi-caption{color:var(--muted);font-size:12px}.test-summary.good{color:var(--success)!important}.test-summary.bad{color:var(--bad)!important}a{color:var(--cyan)}@media(max-width:550px){.fields{grid-template-columns:1fr}}
+/* Homework 10: matching the established site visual system, with accessible chart controls. */
+input[type=range]{width:100%;accent-color:var(--cyan);margin:12px 0 6px;cursor:pointer}
+.subpanel h3{line-height:1.35}.subpanel p{line-height:1.72}
+#process-chart,#poisson-chart,#markov-chart,#cheb-chart{min-height:180px}
+#test-details{white-space:normal;overflow-wrap:anywhere}
+#test-details>div{border-bottom:1px solid #293852;padding:5px 0}
+@media (max-width:680px){.hero h1{font-size:clamp(42px,11vw,68px)}.formula{font-size:12px;line-height:1.7}.top{padding:10px 14px}}
+
+</style>
+<script>
+'use strict';
+// Homework 10 — all calculations are performed in plain JavaScript.
+const $ = id => document.getElementById(id);
+const EPS = 1e-10;
+const fmt = (v, d=4) => Number.isFinite(v) ? Number(v).toFixed(d) : '—';
+function rngFromSeed(seed) {
+  let s = (Number(seed) >>> 0);
+  return () => { s = (s + 0x6D2B79F5) >>> 0; let x=s; x=Math.imul(x ^ x>>>15,x|1); x^=x+Math.imul(x^x>>>7,x|61); return ((x^x>>>14)>>>0)/4294967296; };
+}
+function gaussianSampler(random){
+  let spare=null;
+  return ()=>{if(spare!==null){const z=spare;spare=null;return z;}
+    const u=Math.max(Number.MIN_VALUE,random()), v=random();const r=Math.sqrt(-2*Math.log(u)),a=2*Math.PI*v;
+    spare=r*Math.sin(a);return r*Math.cos(a);
+  };
+}
+function gbmNext(s,dt,mu,sigma,z){return s*Math.exp((mu-sigma*sigma/2)*dt+sigma*Math.sqrt(dt)*z);}
+function ouNext(x,dt,theta,mean,eta,z){
+  const decay=Math.exp(-theta*dt);
+  const v=theta===0?dt:-Math.expm1(-2*theta*dt)/(2*theta);
+  return mean+(x-mean)*decay+eta*Math.sqrt(v)*z;
+}
+function gbmEulerNext(s,dt,mu,sigma,z){return s+mu*s*dt+sigma*s*Math.sqrt(dt)*z;}
+function ouEulerNext(x,dt,theta,mean,eta,z){return x+theta*(mean-x)*dt+eta*Math.sqrt(dt)*z;}
+function gbmMoments(s0,t,mu,sigma){
+  const mean=s0*Math.exp(mu*t);
+  return {mean,variance:mean*mean*Math.expm1(sigma*sigma*t)};
+}
+function ouMoments(x0,t,theta,mean,eta){
+  return {mean:mean+(x0-mean)*Math.exp(-theta*t),variance:eta*eta*(theta===0?t:-Math.expm1(-2*theta*t)/(2*theta))};
+}
+function validateProcessParams(p){
+  if(!Object.values(p).every(Number.isFinite)||p.initial<=0||p.initial>1000||p.horizon<=0||p.horizon>12||Math.abs(p.mu)>1||p.sigma<0||p.sigma>1.5||p.theta<=0||p.theta>5||p.eta<0||p.eta>150||Math.abs(p.target)>1000)throw Error('Use finite inputs within the displayed input ranges.');
+}
+function processParams(){return Object.fromEntries(['initial','horizon','mu','sigma','theta','target','eta','seed'].map(x=>[x,Number($(x).value)]));}
+function generateProcesses(p,count=12,steps=180,scheme="exact"){
+  if(!["exact","euler"].includes(scheme))throw Error("Unknown simulation method");
+  const r=rngFromSeed(p.seed),normal=gaussianSampler(r),dt=p.horizon/steps,gbm=[],ou=[];
+  for(let j=0;j<count;j++){
+    const s=[p.initial],x=[p.initial];
+    for(let i=1;i<=steps;i++){
+      const z=normal();s.push((scheme==="euler"?gbmEulerNext:gbmNext)(s[i-1],dt,p.mu,p.sigma,z));x.push((scheme==="euler"?ouEulerNext:ouNext)(x[i-1],dt,p.theta,p.target,p.eta,z));
+    }gbm.push(s);ou.push(x);
+  }
+  return {gbm,ou};
+}
+function svg(tag,attrs={},text=null){const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));if(text!==null)el.textContent=String(text);return el;}
+function lineChart(el,series,{yMin=null,yMax=null,horizon=null}={}){
+  const W=760,H=395,left=60,right=25,top=23,bottom=43,plotW=W-left-right,plotH=H-top-bottom;
+  el.replaceChildren();let all=series.flatMap(s=>s.values).filter(Number.isFinite);
+  if(!all.length)return;
+  let min=yMin??Math.min(...all),max=yMax??Math.max(...all);if(!(max>min)){min-=1;max+=1;}
+  const extra=(max-min)*.075;min-=extra;max+=extra;
+  const y=v=>top+(max-v)/(max-min)*plotH;
+  for(let i=0;i<5;i++){const value=min+(max-min)*i/4,pos=y(value);
+    el.append(svg('line',{x1:left,y1:pos,x2:W-right,y2:pos,stroke:'#30415e','stroke-dasharray':'4 7'}));
+    el.append(svg('text',{x:left-11,y:pos+4,'text-anchor':'end',fill:'#aebdd6','font-size':12},fmt(value,1)));
+  }
+  for(let i=0;i<5;i++){const px=left+i*plotW/4;
+    el.append(svg('text',{x:px,y:H-15,'text-anchor':'middle',fill:'#aebdd6','font-size':12},fmt((horizon??1)*i/4,1)));
+  }
+  for(const s of series){const n=s.values.length; const d=s.values.map((v,i)=>`${i?'L':'M'}${(left+i*plotW/(n-1)).toFixed(2)},${y(v).toFixed(2)}`).join(' ');
+    el.append(svg('path',{d,fill:'none',stroke:s.color,'stroke-width':s.thick??1.4,opacity:s.opacity??.55,'stroke-dasharray':s.dash??'','stroke-linejoin':'round'}));
+  }
+  el.append(svg('text',{x:W-right,y:H-4,'text-anchor':'end',fill:'#aebdd6','font-size':12},'time t'));
+}
+function simulateProcesses(){
+  try{const p=processParams();validateProcessParams(p);const scheme=$('scheme').value,intervals=Number($('steps').value);
+    if(![30,90,180,360,720].includes(intervals))throw Error("Invalid number of steps");
+    const {gbm,ou}=generateProcesses(p,12,intervals,scheme);
+    const theoreticalG=gbmMoments(p.initial,p.horizon,p.mu,p.sigma), theoreticalO=ouMoments(p.initial,p.horizon,p.theta,p.target,p.eta);
+    $('gbm-mean').textContent=fmt(theoreticalG.mean,2);$('gbm-sd').textContent=fmt(Math.sqrt(theoreticalG.variance),2);
+    $('ou-mean').textContent=fmt(theoreticalO.mean,2);$('ou-sd').textContent=fmt(Math.sqrt(theoreticalO.variance),2);
+    const steps=gbm[0].length-1;
+    const series=[...gbm.map(a=>({values:a,color:'#8cddd9',opacity:.34})),...ou.map(a=>({values:a,color:'#a99cf7',opacity:.34})),
+      {values:Array.from({length:steps+1},(_,i)=>gbmMoments(p.initial,p.horizon*i/steps,p.mu,p.sigma).mean),color:'#8cddd9',opacity:1,thick:3,dash:'6 5'},
+      {values:Array.from({length:steps+1},(_,i)=>ouMoments(p.initial,p.horizon*i/steps,p.theta,p.target,p.eta).mean),color:'#a99cf7',opacity:1,thick:3,dash:'6 5'}];
+    lineChart($('process-chart'),series,{horizon:p.horizon});
+    $('process-status').textContent=`12 paired paths per model · ${scheme==='euler'?'Euler–Maruyama approximation':'Exact transitions'} · ${intervals} intervals · seed ${p.seed}.`; $('process-status').classList.remove('error');
+  }catch(e){$('process-status').textContent=e.message;$('process-status').classList.add('error');}
+}
+function logFactorial(n){let out=0;for(let i=2;i<=n;i++)out+=Math.log(i);return out;}
+function poissonPMF(lambda,k){if(k<0||!Number.isInteger(k))return 0;if(lambda===0)return +(k===0);return Math.exp(-lambda+k*Math.log(lambda)-logFactorial(k));}
+function binomialPMF(n,p,k){if(k<0||k>n||!Number.isInteger(k))return 0;if(p===0)return +(k===0);if(p===1)return +(k===n);
+ return Math.exp(logFactorial(n)-logFactorial(k)-logFactorial(n-k)+k*Math.log(p)+(n-k)*Math.log1p(-p));}
+function multinomialJoint(n,l1,l2,a,b){if(a<0||b<0||a+b>n)return 0;const p1=l1/n,p2=l2/n,p0=1-p1-p2;
+ if(p0<0)return NaN;let out=logFactorial(n)-logFactorial(a)-logFactorial(b)-logFactorial(n-a-b);
+ if(a)out+=a*Math.log(p1);if(b)out+=b*Math.log(p2);if(n-a-b)out+=(n-a-b)*Math.log(p0);
+ return Math.exp(out);
+}
+function simulateMultinomial(n,l1,l2,repetitions,seed){const r=rngFromSeed(seed),counts=[];for(let j=0;j<repetitions;j++){
+ let k1=0,k2=0;for(let i=0;i<n;i++){const u=r();if(u<l1/n)k1++;else if(u<(l1+l2)/n)k2++;}counts.push([k1,k2]);
+ }return counts;
+}
+function plotPMFs(el,bin,pois,emp,kMax){
+ const W=760,H=385,left=50,right=16,top=22,bottom=55,pw=W-left-right,ph=H-top-bottom,peak=Math.max(...bin,...pois,...emp,EPS)*1.12;
+ el.replaceChildren();const x=k=>left+pw*k/kMax,y=v=>top+(1-v/peak)*ph;
+ for(let t=0;t<=4;t++){let value=peak*t/4,pos=y(value);el.append(svg('line',{x1:left,x2:W-right,y1:pos,y2:pos,stroke:'#30415e','stroke-dasharray':'4 7'}));el.append(svg('text',{x:left-7,y:pos+4,fill:'#aebdd6','text-anchor':'end','font-size':11},fmt(value,2)));}
+ const makePath=data=>data.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(2)} ${y(v).toFixed(2)}`).join(' ');
+ el.append(svg('path',{d:makePath(bin),fill:'none',stroke:'#8cddd9','stroke-width':3}));el.append(svg('path',{d:makePath(pois),fill:'none',stroke:'#a99cf7','stroke-width':3,'stroke-dasharray':'8 5'}));
+ for(let i=0;i<=kMax;i++){el.append(svg('circle',{cx:x(i),cy:y(emp[i]),r:3.3,fill:'#f2f5ff',stroke:'#101827','stroke-width':1}));}
+ for(let i=0;i<=kMax;i+=Math.max(1,Math.ceil(kMax/11)))el.append(svg('text',{x:x(i),y:H-19,'text-anchor':'middle',fill:'#aebdd6','font-size':12},i));
+}
+function simulatePoisson(){
+ try{
+ const n=Number($('trials').value),l1=Number($('lambda1').value),l2=Number($('lambda2').value),reps=Number($('repetitions').value);
+ if(!Number.isFinite(n)||!Number.isFinite(l1)||!Number.isFinite(l2)||l1<=0||l2<=0||l1>8||l2>8||l1+l2>n)throw Error('Choose λ₁+λ₂ ≤ n, with both λ values between 0.1 and 8.');
+ const sample=simulateMultinomial(n,l1,l2,reps,2026),kMax=Math.min(n,Math.max(12,Math.ceil(l1+5*Math.sqrt(l1)+2)));
+ const count=Array(kMax+1).fill(0);for(const [k] of sample)if(k<=kMax)count[k]++;
+ const emp=count.map(v=>v/reps),bin=count.map((_,k)=>binomialPMF(n,l1/n,k)),pois=count.map((_,k)=>poissonPMF(l1,k));
+ plotPMFs($('poisson-chart'),bin,pois,emp,kMax);
+ $('p-mean').textContent=fmt(l1,3);$('p-variance').textContent=fmt(l1*(1-l1/n),4);
+ $('p-cov').textContent=fmt(-l1*l2/n,5);$('p-error').textContent=fmt(Math.max(...bin.map((v,k)=>Math.abs(v-pois[k]))),6);
+ const a=2,b=1,pjoint=multinomialJoint(n,l1,l2,a,b),plimit=poissonPMF(l1,a)*poissonPMF(l2,b);
+ $('joint-result').textContent=`P(K₁=${a}, K₂=${b})\nMultinomial: ${fmt(pjoint,6)}\nIndependent Poisson limit: ${fmt(plimit,6)}\nAbsolute difference: ${fmt(Math.abs(pjoint-plimit),6)}`;
+ $('poisson-status').textContent=`${reps} multinomial samples; n=${n}; probabilities (${fmt(l1/n,4)}, ${fmt(l2/n,4)}, ${fmt(1-(l1+l2)/n,4)}).`;$('poisson-status').classList.remove('error');
+ }catch(e){$('poisson-status').textContent=e.message;$('poisson-status').classList.add('error');}
+}
+// Error function (Abramowitz-Stegun 7.1.26), |absolute error| roughly 1.5e-7.
+function erfApprox(x){const sign=x<0?-1:1, ax=Math.abs(x),t=1/(1+0.3275911*ax);const value=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-ax*ax);return sign*value;}
+function normalTwoTail(c){return 1-erfApprox(c/Math.SQRT2);}
+function plotBound(el,actual,bound,title){
+ const W=600,H=250,x0=45,x1=560,y0=199,scale=145;
+ el.replaceChildren();for(let i=0;i<=4;i++){const v=i/4, yy=y0-v*scale;el.append(svg('line',{x1:x0,y1:yy,x2:x1,y2:yy,stroke:'#30415e','stroke-dasharray':'4 7'}));el.append(svg('text',{x:x0-8,y:yy+4,'text-anchor':'end',fill:'#aebdd6','font-size':11},fmt(v,2)));}
+ const values=[{value:actual,x:140,color:'#8cddd9',name:'Actual probability'},{value:Math.min(1,bound),x:360,color:'#a99cf7',name:'Upper bound'}];
+ for(const a of values){const top=y0-Math.max(0,a.value)*scale;el.append(svg('rect',{x:a.x,y:top,width:110,height:y0-top,rx:5,fill:a.color,opacity:.8}));el.append(svg('text',{x:a.x+55,y:top-8,'text-anchor':'middle',fill:'#f2f5ff','font-size':15},fmt(a.value,4)));el.append(svg('text',{x:a.x+55,y:226,'text-anchor':'middle',fill:'#aebdd6','font-size':12},a.name));}
+}
+function updateBounds(){const a=Number($('markov-a').value),c=Number($('cheb-c').value);
+ $('markov-label').textContent=`a = ${fmt(a,2)} · exact P(Y≥a) = ${fmt(Math.exp(-a),5)} · Markov bound = ${fmt(1/a,5)}`;
+ plotBound($('markov-chart'),Math.exp(-a),1/a);
+ const actual=Math.max(0,normalTwoTail(c)),bound=1/(c*c);
+ $('cheb-label').textContent=`c = ${fmt(c,2)} · exact P(|Z|≥c) ≈ ${fmt(actual,5)} · Chebyshev bound = ${fmt(bound,5)}`;
+ plotBound($('cheb-chart'),actual,bound);
+}
+function assertClose(actual,expected,tol=1e-10){if(!(Math.abs(actual-expected)<=tol*Math.max(1,Math.abs(expected))))throw Error(`${actual} ≠ ${expected}`);}
+function testCases(){
+ const tests=[];function check(name,fn){try{fn();tests.push({name,pass:true});}catch(e){tests.push({name,pass:false,error:e.message});}}
+ check('GBM Euler increment matches discretized SDE',()=>assertClose(gbmEulerNext(100,.25,.08,.2,1.5),100+2+10*1.5));
+ check('OU Euler increment matches discretized SDE',()=>assertClose(ouEulerNext(100,.25,2,70,12,1.5),100-15+9));
+ check('GBM Euler reduces to Euler drift when σ=0',()=>assertClose(gbmEulerNext(100,.1,.2,0,9),102));
+ check('OU Euler reduces to drift-only update when η=0',()=>assertClose(ouEulerNext(100,.1,1,70,0,9),97));
+ check('Euler scheme preserves initial path values',()=>{let p={initial:100,horizon:1,mu:.05,sigma:.3,theta:.8,target:70,eta:12,seed:42};const g=generateProcesses(p,2,10,'euler');assertClose(g.gbm[0][0],100);assertClose(g.ou[0][0],100);});
+ check('Euler method reproducible for a seed',()=>{let p={initial:100,horizon:1,mu:.05,sigma:.3,theta:.8,target:70,eta:12,seed:42};if(JSON.stringify(generateProcesses(p,2,10,'euler'))!==JSON.stringify(generateProcesses(p,2,10,'euler')))throw Error('Not reproducible');});
+ check('Euler approximates exact GBM for a small step',()=>{const s=100,dt=1e-5,mu=.08,sigma=.2,z=.6;if(Math.abs(gbmEulerNext(s,dt,mu,sigma,z)-gbmNext(s,dt,mu,sigma,z))>.001)throw Error('Large local discrepancy');});
+ check('Euler approximates exact OU for a small step',()=>{const x=100,dt=1e-5,theta=1,mean=70,eta=12,z=.6;if(Math.abs(ouEulerNext(x,dt,theta,mean,eta,z)-ouNext(x,dt,theta,mean,eta,z))>.001)throw Error('Large local discrepancy');});
+ check('GBM zero volatility: deterministic exponential growth',()=>assertClose(gbmNext(100,1,.08,0,1.3),100*Math.exp(.08)));
+ check('GBM nonzero shock exact logarithmic increment',()=>assertClose(Math.log(gbmNext(60,.5,.1,.3,1.4)/60),(.1-.3*.3/2)*.5+.3*Math.sqrt(.5)*1.4));
+ check('GBM theoretical mean at t=0',()=>assertClose(gbmMoments(100,0,.2,.3).mean,100));
+ check('GBM theoretical variance at t=0',()=>assertClose(gbmMoments(100,0,.2,.3).variance,0));
+ check('OU zero noise exact mean reversion',()=>assertClose(ouNext(100,1,1,70,0,2),70+30/Math.E));
+ check('OU exact conditional variance factor',()=>assertClose(ouMoments(30,2,1.5,10,2).variance,4*(1-Math.exp(-6))/3));
+ check('OU stationary mean limit (large time)',()=>assertClose(ouMoments(25,40,1.2,70,10).mean,70));
+ check('OU stationary variance limit (large time)',()=>assertClose(ouMoments(25,40,1.2,70,10).variance,100/2.4));
+ check('Paired trajectories reproducible for a seed',()=>{let p={initial:100,horizon:1,mu:.05,sigma:.3,theta:.8,target:70,eta:12,seed:42};const a=generateProcesses(p,2,10),b=generateProcesses(p,2,10);if(JSON.stringify(a)!==JSON.stringify(b))throw Error('Not reproducible');});
+ check('GBM paths strictly positive',()=>{const p={initial:100,horizon:4,mu:.1,sigma:.7,theta:1,target:50,eta:10,seed:123};if(generateProcesses(p,3,200).gbm.some(path=>path.some(x=>x<=0)))throw Error('Negative GBM');});
+ check('Poisson PMF λ=2, k=0',()=>assertClose(poissonPMF(2,0),Math.exp(-2)));
+ check('Poisson PMF λ=2, k=1',()=>assertClose(poissonPMF(2,1),2*Math.exp(-2)));
+ check('Binomial PMF n=4 p=0.5 k=2',()=>assertClose(binomialPMF(4,.5,2),.375));
+ check('Multinomial joint matches exact hand calculation',()=>assertClose(multinomialJoint(5,1,1,1,1),20*.2*.2*Math.pow(.6,3)));
+ check('Rare multinomial marginal binomial',()=>{let n=50,l1=2,l2=1;let sum=0;for(let b=0;b<=n-2;b++)sum+=multinomialJoint(n,l1,l2,2,b);assertClose(sum,binomialPMF(n,l1/n,2),2e-8);});
+ check('Rare marginal converges: n=10000 better than n=20',()=>{const l=2,k=1;const a=Math.abs(binomialPMF(20,l/20,k)-poissonPMF(l,k)),b=Math.abs(binomialPMF(10000,l/10000,k)-poissonPMF(l,k));if(!(b<a))throw Error('No convergence');});
+ check('Rare two-category joint converges to Poisson product',()=>{let target=poissonPMF(2,2)*poissonPMF(1,1);let a=Math.abs(multinomialJoint(20,2,1,2,1)-target),b=Math.abs(multinomialJoint(10000,2,1,2,1)-target);if(!(b<a))throw Error('No joint convergence');});
+ check('Rare category multinomial covariance formula',()=>assertClose(-3*2/120,-.05));
+ check('Monte Carlo counts sum to n-or-fewer rare observations',()=>{for(const [a,b] of simulateMultinomial(40,2,1,20,7))if(a<0||b<0||a+b>40)throw Error('Invalid counts');});
+ check('Monte Carlo reproducible with fixed seed',()=>{let a=simulateMultinomial(100,2,1,50,1234),b=simulateMultinomial(100,2,1,50,1234);if(JSON.stringify(a)!==JSON.stringify(b))throw Error('Unstable seed');});
+ check('Exponential tail satisfies Markov at a=2',()=>{if(Math.exp(-2)>1/2)throw Error('Inequality fails');});
+ check('Markov equality for constant random variable at threshold',()=>{const a=3,expected=3;if(!(1<=expected/a))throw Error('Inequality fails');});
+ check('Gaussian Chebyshev at two standard deviations',()=>{if(!(normalTwoTail(2)<.25))throw Error('Inequality fails');});
+ check('Normal tail reference at 2σ',()=>assertClose(normalTwoTail(2),.045500263896,3e-5));
+ check('Normal tail decreases as threshold increases',()=>{if(!(normalTwoTail(3)<normalTwoTail(2)))throw Error('Wrong tail');});
+ check('OU and GBM zero-time exact initial values',()=>{assertClose(ouNext(88,0,1,70,20,3),88);assertClose(gbmNext(88,0,.1,.3,3),88);});
+ return tests;
+}
+function runTests(){const checks=testCases(),passing=checks.filter(t=>t.pass).length;
+ const summary=$('test-summary');summary.className='test-summary '+(passing===checks.length?'good':'bad');summary.textContent=`${passing} / ${checks.length} PASS — ${passing===checks.length?'all checks successful':'review failed checks'}`;
+ $('test-details').replaceChildren();for(const t of checks){let row=document.createElement('div');row.className=t.pass?'pass':'fail';row.textContent=`${t.pass?'PASS':'FAIL'} · ${t.name}${t.error?' — '+t.error:''}`;$('test-details').append(row);}
+}
+function boot(){
+ $('run-processes').addEventListener('click',simulateProcesses);$('scheme').addEventListener('change',simulateProcesses);$('steps').addEventListener('change',simulateProcesses);
+ $('reset-processes').addEventListener('click',()=>{const defaults={initial:100,horizon:4,mu:.08,sigma:.22,theta:1.2,target:70,eta:18,seed:2026};for(const [key,value] of Object.entries(defaults))$(key).value=value;$('scheme').value='exact';$('steps').value='180';simulateProcesses();});
+ $('run-poisson').addEventListener('click',simulatePoisson);
+ $('markov-a').addEventListener('input',updateBounds);$('cheb-c').addEventListener('input',updateBounds);
+ $('run-tests').addEventListener('click',runTests);
+ simulateProcesses();simulatePoisson();updateBounds();
+}
+if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',boot);
+if(typeof module!=='undefined'&&module.exports)module.exports={rngFromSeed,gaussianSampler,gbmNext,ouNext,gbmEulerNext,ouEulerNext,gbmMoments,ouMoments,generateProcesses,poissonPMF,binomialPMF,multinomialJoint,simulateMultinomial,normalTwoTail,testCases};
+
+</script>
 </head>
 <body>
 <header class="top">
@@ -17,13 +217,18 @@
 <section class="hero"><div class="eyebrow">STATISTICS FOR CYBERSECURITY · HOMEWORK 10</div>
 <h1>From random paths<br>to <span>probability bounds.</span></h1>
 <p>Explore Geometric Brownian Motion and Ornstein–Uhlenbeck dynamics, see how rare multinomial counts approach Poisson laws, and prove two fundamental concentration inequalities.</p>
-<div class="hero-tags"><span>VANILLA JAVASCRIPT</span><span>EXACT SDE TRANSITIONS</span><span>REPRODUCIBLE SIMULATIONS</span><span>MATHEMATICAL PROOFS</span><span>SELF-TESTS</span></div></section>
+<div class="hero-tags"><span>VANILLA JAVASCRIPT</span><span>EULER–MARUYAMA + EXACT SDE</span><span>REPRODUCIBLE SIMULATIONS</span><span>MATHEMATICAL PROOFS</span><span>SELF-TESTS</span></div></section>
 
 <section id="processes" class="panel">
 <div class="section-head"><div><div class="eyebrow">01 / STOCHASTIC PROCESSES</div><h2>Geometric Brownian Motion vs Ornstein–Uhlenbeck</h2></div><span class="pill">LIVE SIMULATION</span></div>
-<p>Both models are driven by Brownian noise. <strong>GBM</strong> has multiplicative noise and remains positive when started positive; <strong>OU</strong> has additive noise and a drift pulling it toward a long-run mean. Both are simulated using <em>exact one-step transitions</em>, avoiding Euler discretization bias at observation times.</p>
+<p>Both models are driven by Brownian noise. <strong>GBM</strong> has multiplicative noise and remains positive when started positive; <strong>OU</strong> has additive noise and a drift pulling it toward a long-run mean. Explore both models with a selectable numerical scheme: <em>Euler–Maruyama</em>, which extends the random walk from Homework 3, or <em>exact one-step transitions</em>, which avoid time-discretization bias at observation times.</p>
 <div class="two"><div class="subpanel"><h3>Geometric Brownian Motion (GBM)</h3><div class="formula">dSₜ = μ Sₜ dt + σ Sₜ dWₜ<br>Sₜ₊Δ = Sₜ exp[(μ − σ²/2)Δ + σ√Δ Z]</div><p>The distribution at any fixed t is lognormal. E[Sₜ] = S₀e<sup>μt</sup>, and Var(Sₜ) = S₀²e<sup>2μt</sup>(e<sup>σ²t</sup> − 1). The drift is proportional to the current level: no mean-reverting force.</p></div>
 <div class="subpanel"><h3>Ornstein–Uhlenbeck (OU)</h3><div class="formula">dXₜ = θ(m − Xₜ)dt + ηdWₜ<br>Xₜ₊Δ = m + (Xₜ − m)e<sup>−θΔ</sup> + η√[(1 − e<sup>−2θΔ</sup>)/(2θ)]Z</div><p>For θ &gt; 0, E[Xₜ] = m + (X₀ − m)e<sup>−θt</sup>. Its variance is η²(1 − e<sup>−2θt</sup>)/(2θ), approaching η²/(2θ) as t increases.</p></div></div>
+<div class="subpanel" style="margin-top:18px"><h3>From Homework 3 random walks to stochastic differential equations</h3>
+<p>In Homework 3, a random walk is built by accumulating independent, centered increments. Brownian motion is obtained as a scaling limit of such walks: over a short interval Δt, use <strong>ΔW ≈ √Δt Z</strong>, where Z is standard normal (or, for a convergent random-walk approximation, a centered unit-variance innovation such as a Rademacher variable).</p>
+<div class="formula">Generic SDE: dYₜ = a(Yₜ) dt + b(Yₜ) dWₜ<br>Euler–Maruyama: Yₖ₊₁ = Yₖ + a(Yₖ) Δt + b(Yₖ) √Δt Zₖ<br>GBM: Sₖ₊₁ = Sₖ + μSₖΔt + σSₖ√Δt Zₖ<br>OU: Xₖ₊₁ = Xₖ + θ(m − Xₖ)Δt + η√Δt Zₖ</div>
+<p><strong>Why √Δt?</strong> Independent Brownian increments have variance Δt; multiplying a unit-variance shock Z by √Δt gives precisely that variance. Unlike the Homework 3 random walk, GBM and OU add a state-dependent drift and diffusion coefficient. Euler–Maruyama approximates their SDEs over each small step, whereas the exact updates above give correct conditional distributions over the step.</p>
+<p class="tiny muted">Caution: Euler–Maruyama GBM can become negative at coarse step sizes, unlike the exact GBM. The dashed curves below always represent the theoretical continuous-time means, not Euler's finite-step expected values. Holding the seed fixed allows the two schemes to use identical sampled Gaussian shocks, although the exact OU innovation represents an integrated Brownian shock rather than the identical stepwise ΔW.</p></div>
 <div class="two layout"><div class="subpanel"><h3>Simulation controls</h3>
 <div class="fields">
 <div class="field"><label for="initial">Initial value S₀ = X₀</label><input id="initial" type="number" min="1" max="1000" value="100" step="5"></div>
@@ -33,13 +238,15 @@
 <div class="field"><label for="theta">OU reversion speed θ</label><input id="theta" type="number" min="0.01" max="5" value="1.2" step="0.1"></div>
 <div class="field"><label for="target">OU long-run mean m</label><input id="target" type="number" min="-1000" max="1000" value="70" step="5"></div>
 <div class="field"><label for="eta">OU noise η</label><input id="eta" type="number" min="0" max="150" value="18" step="2"></div>
+<div class="field"><label for="scheme">Simulation method</label><select id="scheme"><option value="exact" selected>Exact transitions</option><option value="euler">Euler–Maruyama (HW 3 extension)</option></select></div>
+<div class="field"><label for="steps">Time intervals</label><select id="steps"><option value="30">30 (coarse)</option><option value="90">90</option><option value="180" selected>180</option><option value="360">360 (fine)</option><option value="720">720 (very fine)</option></select></div>
 <div class="field"><label for="seed">Random seed</label><input id="seed" type="number" min="0" max="4294967295" value="2026" step="1"></div>
 </div>
-<div class="buttons"><button id="run-processes" class="primary">Simulate trajectories</button><button id="reset-processes">Restore defaults</button></div><p class="tiny muted">12 trajectories per model; 180 time intervals; both models reuse each standard-normal innovation within corresponding paths. The two processes therefore share sampled Brownian shocks for comparison, but have different dynamics.</p><p id="process-status" class="status" role="status"></p>
+<div class="buttons"><button id="run-processes" class="primary">Simulate trajectories</button><button id="reset-processes">Restore defaults</button></div><p class="tiny muted">12 trajectories per model. The same pseudo-random Gaussian draws are used for each paired GBM/OU path and for either method, making controlled method comparisons reproducible. Increasing the number of intervals generally reduces Euler discretization error.</p><p id="process-status" class="status" role="status"></p>
 </div>
 <div class="subpanel"><h3>Sample paths</h3><div class="legend"><span><i class="line cyan"></i> GBM paths</span><span><i class="line lilac"></i> OU paths</span><span>Dashed: theoretical means</span></div><svg id="process-chart" viewBox="0 0 760 395" role="img" aria-label="Simulated GBM and OU trajectories"></svg></div></div>
 <div class="metrics" id="process-metrics"><div class="metric"><small>GBM theoretical mean (T)</small><strong id="gbm-mean">—</strong></div><div class="metric"><small>GBM theoretical SD (T)</small><strong id="gbm-sd">—</strong></div><div class="metric"><small>OU theoretical mean (T)</small><strong id="ou-mean">—</strong></div><div class="metric"><small>OU theoretical SD (T)</small><strong id="ou-sd">—</strong></div></div>
-<div class="note"><strong>Interpretation:</strong> Positive θ produces OU mean reversion; GBM is not mean-reverting. GBM's positive levels and multiplicative shocks contrast with the Gaussian, possibly negative, OU state. These trajectories are illustrative samples, not a proof of long-run properties.</div>
+<div class="note"><strong>Interpretation:</strong> Positive θ produces OU mean reversion; GBM is not mean-reverting. The exact GBM has positive levels; the Euler approximation may become negative at coarse resolutions. Both contrast with the Gaussian, possibly negative, OU state. These trajectories are illustrative samples, not a proof of long-run properties.</div>
 </section>
 
 <section id="poisson" class="panel">
@@ -64,14 +271,14 @@
 </section>
 
 <section id="proofs" class="panel"><div class="section-head"><div><div class="eyebrow">04 / MATHEMATICAL PROOFS</div><h2>Why these formulas hold</h2></div><span class="pill">DERIVATIONS</span></div>
-<div class="subpanel"><h3>GBM and OU: exact distributions</h3><p><strong>GBM:</strong> Itô's formula for log Sₜ gives d log Sₜ = (μ−σ²/2)dt + σdWₜ. Integrating shows log(Sₜ/S₀) is normal with mean (μ−σ²/2)t and variance σ²t, hence the exact lognormal transition and stated moments.</p><p><strong>OU:</strong> Multiply dXₜ = θ(m−Xₜ)dt + ηdWₜ by the integrating factor e<sup>θt</sup>. This yields Xₜ = m + (X₀−m)e<sup>−θt</sup> + η∫₀ᵗ e<sup>−θ(t−s)</sup>dWₛ. Itô isometry gives variance η²∫₀ᵗ e<sup>−2θ(t−s)</sup>ds = η²(1−e<sup>−2θt</sup>)/(2θ).</p></div>
+<div class="subpanel"><h3>GBM and OU: exact distributions and Euler approximation</h3><p><strong>GBM:</strong> Itô's formula for log Sₜ gives d log Sₜ = (μ−σ²/2)dt + σdWₜ. Integrating shows log(Sₜ/S₀) is normal with mean (μ−σ²/2)t and variance σ²t, hence the exact lognormal transition and stated moments.</p><p><strong>OU:</strong> Multiply dXₜ = θ(m−Xₜ)dt + ηdWₜ by the integrating factor e<sup>θt</sup>. This yields Xₜ = m + (X₀−m)e<sup>−θt</sup> + η∫₀ᵗ e<sup>−θ(t−s)</sup>dWₛ. Itô isometry gives variance η²∫₀ᵗ e<sup>−2θ(t−s)</sup>ds = η²(1−e<sup>−2θt</sup>)/(2θ).</p><p><strong>Euler–Maruyama derivation:</strong> replace the drift and diffusion integrals in Y(t+Δ)−Y(t) = ∫a(Y(s))ds + ∫b(Y(s))dW(s) by their values at the left endpoint. This gives a(Y(t))Δ and b(Y(t))ΔW, with ΔW ~ N(0,Δ). The resulting step is a numerical approximation; under the usual Lipschitz and linear-growth conditions, its strong error is typically of order √Δ as Δ→0. Exact transitions avoid this discretization error at simulated observation times.</p></div>
 <div class="subpanel" style="margin-top:18px"><h3>Multinomial-to-Poisson theorem</h3><p>Let n independent trials have two rare outcomes with probabilities λ₁/n and λ₂/n, and a residual outcome with the remaining probability. For fixed nonnegative integers a,b and n ≥ a+b,</p><div class="formula">P(K₁=a,K₂=b) = n!/[a!b!(n−a−b)!] · (λ₁/n)ᵃ(λ₂/n)ᵇ · [1−(λ₁+λ₂)/n]ⁿ⁻ᵃ⁻ᵇ.</div><p>Rewrite the factorial ratio as [n(n−1)···(n−a−b+1)]/n<sup>a+b</sup> × λ₁ᵃλ₂ᵇ/(a!b!). The first factor tends to 1, while [1−(λ₁+λ₂)/n]<sup>n−a−b</sup> tends to e<sup>−(λ₁+λ₂)</sup>. Therefore,</p><div class="formula">lim P(K₁=a,K₂=b) = (e<sup>−λ₁</sup>λ₁ᵃ/a!) · (e<sup>−λ₂</sup>λ₂ᵇ/b!).</div><p>The limiting mass function is the product of two Poisson mass functions, giving two independent Poisson counts. Taking only K₁ gives the usual binomial-to-Poisson limit. More generally, any fixed number of rare multinomial categories converges jointly to independent Poissons when pᵢ = λᵢ/n and the remaining probability is valid.</p></div>
 <div class="subpanel" style="margin-top:18px"><h3>Proof of Markov's inequality</h3><p>For Y≥0 and a&gt;0, pointwise Y ≥ a·1<sub>{Y≥a}</sub>. Taking expectations gives E[Y] ≥ a·E[1<sub>{Y≥a}</sub>] = aP(Y≥a). Divide by a to obtain P(Y≥a) ≤ E[Y]/a. The same proof works with sums (discrete) or integrals (continuous), since it only uses monotonicity of expectation.</p></div>
 <div class="subpanel" style="margin-top:18px"><h3>Proof of Chebyshev's inequality</h3><p>For X with finite mean μ and finite variance σ², define Y=(X−μ)²≥0. Markov's inequality with threshold ε² gives P((X−μ)² ≥ ε²) ≤ E[(X−μ)²]/ε² = σ²/ε². For σ&gt;0, putting ε=cσ yields P(|X−μ|≥cσ)≤1/c². If σ=0 then X=μ almost surely and the nonstandardized bound is immediate.</p></div>
 </section>
 
 <section id="tests" class="panel"><div class="section-head"><div><div class="eyebrow">05 / REFERENCE TESTS</div><h2>Algorithm self-tests</h2></div><button id="run-tests" class="primary">Run all tests</button></div>
-<p>Deterministic checks validate exact SDE updates, theoretical moments, rare-event probabilities, limiting relationships, and the inequality examples. Monte Carlo agreement is visual evidence; tests of closed-form identities use analytic values or independently calculated references.</p>
+<p>Deterministic checks validate exact and Euler–Maruyama SDE updates, theoretical moments, rare-event probabilities, limiting relationships, and the inequality examples. Monte Carlo agreement is visual evidence; tests of closed-form identities use analytic values or independently calculated references.</p>
 <div id="test-summary" class="test-summary">Press “Run all tests” to check the implementation.</div><div id="test-details" class="tests"></div>
 </section>
 <footer><span>HOMEWORK 10 · STATISTICS FOR CYBERSECURITY</span><a href="../index.html">Back to all homeworks ↗</a></footer>
